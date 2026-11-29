@@ -10,6 +10,12 @@
   <url type="homepage">https://github.com/syouth2002/CassetteStudio</url>
   <developer id="io.github.syouth2002"><name>syouth2002</name></developer>
   <provides><binary>cassette-studio</binary></provides>
-  <releases><release version="0.1.10" date="2026-11-04"/></releases>
+  <releases>
+    <release version="0.2.1" date="2026-11-29">
+      <description><p>Fix leading-silence playback ranges and recording preparation after rapid side changes.</p></description>
+    </release>
+    <release version="0.2.0" date="2026-11-14"/>
+    <release version="0.1.10" date="2026-11-04"/>
+  </releases>
   <content_rating type="oars-1.1"/>
 </component>
