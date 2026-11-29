@@ -95,7 +95,7 @@ impl Studio {
                         if !active {
                             self.preview.begin(self.player.generation);
                             self.player.title=track.title.clone();
-                            self.io.json(Tag::Preview{generation:self.player.generation,offset:0.,duration:track.audible()},"POST",&format!("/api/audition/{}",track.id),json!({"settings":self.config(),"gain_db":gain,"strength":strength}));
+                            self.io.json(Tag::Preview{generation:self.player.generation,offset:track.trim_start,duration:track.audible()},"POST",&format!("/api/audition/{}",track.id),json!({"settings":self.config(),"gain_db":gain,"strength":strength}));
                         }
                     }
                     if self.preview.preparing() {ui.horizontal(|ui|{ui.spinner();ui.label(tr(ja,"試聴音声を準備中…","Preparing audition audio…"));});}

@@ -6,11 +6,11 @@
 
 カセットテープの選曲、録音用の再生、WAV出力、J-CARD作成を行うアプリです。Windows・Linux・macOSでは専用ウィンドウで使えます。日本語・英語に対応しています。
 
-**最新版：v0.2.0** — [ダウンロード](https://github.com/syouth2002/CassetteStudio/releases/latest) · [今回の変更点](docs/release-notes-0.2.0.md)
+**最新版：v0.2.1** — [ダウンロード](https://github.com/syouth2002/CassetteStudio/releases/latest) · [今回の変更点](docs/release-notes-0.2.1.md)
 
 ## 読む順番
 
-v0.2.0はRust製UI（egui／eframe）を採用し、各OSの専用ウィンドウとブラウザで共通の画面を使います。[UIとビルドの詳細](docs/rust-ui.ja.md)を参照してください。
+v0.2.1はRust製UI（egui／eframe）を採用し、各OSの専用ウィンドウとブラウザで共通の画面を使います。[UIとビルドの詳細](docs/rust-ui.ja.md)を参照してください。
 
 | 目的 | 説明 |
 | --- | --- |

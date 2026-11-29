@@ -42,6 +42,9 @@ impl Output {
     pub fn matches(&self, id: &str, snapshot: &Value) -> bool {
         self.id == id && self.snapshot == *snapshot
     }
+    pub fn accepts_audio(&self, id: &str, side: usize, snapshot: &Value) -> bool {
+        self.matches(id, snapshot) && self.side == side
+    }
     pub fn ui(
         &self,
         ui: &mut egui::Ui,

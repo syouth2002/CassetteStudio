@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix='cassette-arch-') as folder:
                     time.sleep(.2)
                 assert base,(root/'server.log').read_text()
                 status=json.load(urllib.request.urlopen(base+'/api/status'))
-                assert status['version']=='0.2.0' and status['ffmpeg'] and status['ffprobe'],status
+                assert status['version']=='0.2.1' and status['ffmpeg'] and status['ffprobe'],status
                 assert b'cassette-canvas' in urllib.request.urlopen(base).read()
                 assert urllib.request.urlopen(base+'/ui/cassette_ui_bg.wasm').read(4)==b'\x00asm'
                 boundary='cassette-arch-fixture'

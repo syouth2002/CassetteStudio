@@ -49,13 +49,13 @@ jobs:
         run: brew install ffmpeg
       - name: Build, package and verify
         run: |
-          sh scripts/package-public-macos.sh 0.2.0
-          python3 scripts/test-macos-package.py dist/releases/v0.2.0/macos-${{ matrix.arch }}
+          sh scripts/package-public-macos.sh 0.2.1
+          python3 scripts/test-macos-package.py dist/releases/v0.2.1/macos-${{ matrix.arch }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: macos-${{ matrix.arch }}
-          path: dist/releases/v0.2.0/CassetteStudio-0.2.0-macOS-${{ matrix.arch }}.zip
+          path: dist/releases/v0.2.1/CassetteStudio-0.2.1-macOS-${{ matrix.arch }}.zip
           if-no-files-found: error
   arch:
     needs: web
@@ -81,7 +81,7 @@ jobs:
       - name: Install and verify
         run: |
           sed -i '/^[[:space:]]*NoExtract[[:space:]]*=/d' /etc/pacman.conf
-          pacman -U --noconfirm dist/arch/cassette-studio-0.2.0-1-x86_64.pkg.tar.zst
+          pacman -U --noconfirm dist/arch/cassette-studio-0.2.1-1-x86_64.pkg.tar.zst
           pacman -Qkk cassette-studio
           su builder -c "cd '$GITHUB_WORKSPACE' && dbus-run-session -- xvfb-run -a python scripts/test-arch-package.py"
       - uses: actions/upload-artifact@v4
@@ -89,7 +89,7 @@ jobs:
         with:
           name: arch-x86_64
           path: |
-            dist/arch/cassette-studio-0.2.0-1-x86_64.pkg.tar.zst
-            dist/arch/CassetteStudio-0.2.0-Arch-source.tar.gz
+            dist/arch/cassette-studio-0.2.1-1-x86_64.pkg.tar.zst
+            dist/arch/CassetteStudio-0.2.1-Arch-source.tar.gz
             dist/arch/PKGBUILD
           if-no-files-found: error

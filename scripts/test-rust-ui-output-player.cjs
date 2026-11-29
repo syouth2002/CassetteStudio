@@ -11,7 +11,7 @@ await click(462,541);assert.ok(await p.evaluate(()=>window.currentAudio.paused),
 await click(462,541);assert.ok(await p.evaluate(()=>!window.currentAudio.paused),'Resume works inside the modal');
 await click(500,572);assert.ok(await p.evaluate(()=>window.currentAudio.currentTime>5),'Modal seek changes playback position');
 await click(400,598);assert.ok(await p.evaluate(()=>window.currentAudio.volume<.8),'Modal volume changes player output');
-await click(400,458);assert.ok(await p.evaluate(()=>window.currentAudio.paused),'Switching sides must stop the previous side');await p.waitForTimeout(500);assert.equal(renders,1);
+const sideAReady=p.waitForResponse(r=>r.url().endsWith('-A.wav')&&r.status()===200);await click(400,458);assert.ok(await p.evaluate(()=>window.currentAudio.paused),'Switching sides must stop the previous side');await sideAReady;await p.waitForTimeout(650);assert.equal(renders,1);
 const before=await p.evaluate(()=>window.audioPlays);await click(350,541);await shot('countdown');await p.waitForFunction(n=>window.audioPlays>n,before,{timeout:8000});await shot('playing-a');assert.equal(renders,1);
 await click(530,541);assert.ok(await p.evaluate(()=>window.currentAudio.paused),'Stop works inside the modal');
 const stopped=await p.evaluate(()=>window.audioPlays);await click(350,541);await click(530,554);await p.waitForTimeout(5300);assert.equal(await p.evaluate(()=>window.audioPlays),stopped,'Stop cancels a pending countdown');

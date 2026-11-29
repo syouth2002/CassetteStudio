@@ -30,7 +30,7 @@ impl Studio {
                 self.io.json(
                     Tag::Preview {
                         generation: self.player.generation,
-                        offset: e.offset,
+                        offset: t.trim_start + e.offset,
                         duration: e.duration,
                     },
                     "POST",

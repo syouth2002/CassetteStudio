@@ -6,11 +6,11 @@
 
 Arrange cassette mixtapes, prepare deck playback, export WAV audio and design J-CARDs. Windows, Linux and macOS use a standalone desktop window. The interface supports Japanese and English.
 
-**Version 0.2.0** — [Download](https://github.com/syouth2002/CassetteStudio/releases/latest) · [Release changes](docs/release-notes-0.2.0.md)
+**Version 0.2.1** — [Download](https://github.com/syouth2002/CassetteStudio/releases/latest) · [Release changes](docs/release-notes-0.2.1.md)
 
 ## Where to start
 
-Version 0.2.0 uses the common Rust egui/eframe UI for native windows and the browser. See [UI/build details](docs/rust-ui.md).
+Version 0.2.1 uses the common Rust egui/eframe UI for native windows and the browser. See [UI/build details](docs/rust-ui.md).
 
 | Goal | Guide |
 | --- | --- |

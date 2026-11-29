@@ -22,9 +22,12 @@ impl Studio {
                                         snapshot,
                                         play: false,
                                         ..
-                                    }
-                                    | Tag::DeckAudio { id, snapshot, .. } => {
-                                        output.matches(id, snapshot)
+                                    } => output.matches(id, snapshot),
+                                    Tag::DeckAudio { id, side, snapshot } => {
+                                        if !output.accepts_audio(id, *side, snapshot) {
+                                            continue;
+                                        }
+                                        true
                                     }
                                     _ => false,
                                 };
@@ -432,7 +435,13 @@ impl Studio {
                             }
                         }
                         Tag::DeckAudio { id, side, snapshot } => {
-                            self.prepared_audio = Some((id, side, snapshot, bytes));
+                            // A late response for the other side must not evict
+                            // the audio backing the currently selected side.
+                            if let Some(Dialog::Output(output)) = &self.dialog
+                                && output.accepts_audio(&id, side, &snapshot)
+                            {
+                                self.prepared_audio = Some((id, side, snapshot, bytes));
+                            }
                         }
                         Tag::Preview {
                             generation,

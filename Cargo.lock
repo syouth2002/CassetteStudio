@@ -383,7 +383,7 @@ dependencies = [
 
 [[package]]
 name = "cassette-studio"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "cassette-ui",
@@ -402,7 +402,7 @@ dependencies = [
 
 [[package]]
 name = "cassette-ui"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64 0.22.1",
  "eframe",
